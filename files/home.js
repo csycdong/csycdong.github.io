@@ -25,7 +25,8 @@ for (const list of document.querySelectorAll('[data-limit]')) {
   button.setAttribute('aria-controls', list.id);
   list.after(button);
 
-  if (list.classList.contains('publications')) {
+  if (list.classList.contains('publications') &&
+      items.some(item => /^Yanchen Dong(?:,|$|\s)/.test(item.querySelector('.authors').textContent.trim()))) {
     const heading = list.closest('section').querySelector('h2');
     filter = document.createElement('button');
     filter.type = 'button';
