@@ -280,7 +280,7 @@ html { scroll-padding-top: 82px; }
 
 .homepage .units a:first-child { color: var(--ink); font-size: 14px; }
 
-.homepage .units a:last-child { color: #5c6875; text-wrap: pretty; }
+.homepage .units > :not(:first-child) { color: #5c6875; text-wrap: pretty; }
 
 .homepage .contact { margin: 20px 0 8px; }
 
@@ -455,7 +455,7 @@ html[data-theme=dark] { color-scheme: dark; background: #141b25; }
 
 [data-theme=dark] .homepage .site-header { background: var(--page); }
 
-[data-theme=dark] .homepage :is(.wordmark, .site-header nav a, .units a:last-child, .authors, .news-list time, .plain-list, .career-item) { color: var(--muted); }
+[data-theme=dark] .homepage :is(.wordmark, .site-header nav a, .units > :not(:first-child), .authors, .news-list time, .plain-list, .career-item) { color: var(--muted); }
 
 [data-theme=dark] .homepage :is(.role, .plain-list strong, .bio-text strong, .paper-body h3 a, .career-item b, .authors strong) { color: var(--ink); }
 
