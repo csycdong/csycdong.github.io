@@ -13,7 +13,7 @@ themeButton.addEventListener('click', () => {
 });
 
 // Leave full lists readable when JavaScript is unavailable.
-for (const list of document.querySelectorAll('ul[data-limit]')) {
+for (const list of document.querySelectorAll('[data-limit]')) {
   const extra = Array.from(list.children).slice(Number(list.dataset.limit));
   if (!extra.length) continue;
 

@@ -516,3 +516,6 @@ button.wechat:hover { text-decoration: underline; text-underline-offset: 4px; }
 .invitation strong { color: var(--accent); }
 
 .venue .venue-rank { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+.publication[hidden] { display: none; }
+.publications + .expand-list { margin: 10px 0 0; }
