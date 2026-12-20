@@ -515,4 +515,4 @@ button.wechat:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .invitation strong { color: var(--accent); }
 
-.venue .ccf { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.venue .venue-rank { color: var(--accent); font-weight: 600; white-space: nowrap; }
