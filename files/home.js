@@ -14,27 +14,59 @@ themeButton.addEventListener('click', () => {
 
 // Leave full lists readable when JavaScript is unavailable.
 for (const list of document.querySelectorAll('[data-limit]')) {
-  const extra = Array.from(list.children).slice(Number(list.dataset.limit));
-  if (!extra.length) continue;
-
+  const items = Array.from(list.children);
+  const limit = Number(list.dataset.limit);
+  let expanded = false;
+  let firstOnly = false;
+  let filter, empty;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'expand-list';
   button.setAttribute('aria-controls', list.id);
   list.after(button);
 
-  function showAll(expanded) {
-    for (const item of extra) item.hidden = !expanded;
+  if (list.classList.contains('publications')) {
+    const heading = list.closest('section').querySelector('h2');
+    filter = document.createElement('button');
+    filter.type = 'button';
+    filter.className = 'author-filter';
+    filter.textContent = 'First author only';
+    filter.setAttribute('aria-controls', list.id);
+    filter.setAttribute('aria-label', 'First author only: ' + list.dataset.category);
+    heading.classList.add('paper-heading');
+    heading.append(filter);
+    empty = document.createElement('p');
+    empty.setAttribute('role', 'status');
+    list.after(empty);
+    filter.addEventListener('click', () => {
+      firstOnly = !firstOnly;
+      render();
+    });
+  }
+
+  function render() {
+    let matched = 0;
+    for (const item of items) {
+      const matches = !firstOnly || /^Yanchen Dong(?:,|$|\s)/.test(item.querySelector('.authors').textContent.trim());
+      if (matches) matched++;
+      item.hidden = !matches || (!expanded && matched > limit);
+    }
+    if (filter) {
+      filter.setAttribute('aria-pressed', String(firstOnly));
+      empty.hidden = matched !== 0;
+      empty.textContent = matched ? '' : 'No first-author ' + list.dataset.category + ' to show.';
+    }
+    button.hidden = matched <= limit;
     button.setAttribute('aria-expanded', String(expanded));
     button.textContent = expanded ? 'Show less' : 'Show more';
     button.setAttribute('aria-label', button.textContent + ' ' + list.dataset.category);
   }
 
-  showAll(false);
+  render();
   button.addEventListener('click', () => {
-    const expanding = button.getAttribute('aria-expanded') === 'false';
-    showAll(expanding);
-    if (!expanding && button.getBoundingClientRect().top < 70) {
+    expanded = !expanded;
+    render();
+    if (!expanded && button.getBoundingClientRect().top < 70) {
       button.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   });
